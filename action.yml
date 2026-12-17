@@ -1,0 +1,49 @@
+name: MCP Contract CI
+description: Compare an MCP server or JSON contract with a checked-in baseline
+inputs:
+  baseline:
+    description: Baseline lock path
+    default: mcp-contract.lock.json
+  cmd:
+    description: Trusted shell command to start an MCP server
+  url:
+    description: HTTP MCP endpoint
+  file:
+    description: Current JSON contract
+  fail-on:
+    description: breaking or warning
+    default: breaking
+  policy:
+    description: JSON policy file
+  format:
+    description: github, text, markdown, sarif or json
+    default: github
+  push-url:
+    description: Dashboard project runs URL
+  token:
+    description: Project API token
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.13
+    - shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        MCP_CMD: ${{ inputs.cmd }}
+        MCP_URL: ${{ inputs.url }}
+        MCP_FILE: ${{ inputs.file }}
+        THRESHOLD: ${{ inputs.fail-on }}
+        POLICY: ${{ inputs.policy }}
+        FORMAT: ${{ inputs.format }}
+        PUSH_URL: ${{ inputs.push-url }}
+        MCP_CONTRACT_TOKEN: ${{ inputs.token }}
+      run: |
+        args=(check "$BASELINE" --fail-on "$THRESHOLD" --format "$FORMAT")
+        if [[ -n "$MCP_CMD" ]]; then args+=(--cmd "$MCP_CMD"); fi
+        if [[ -n "$MCP_URL" ]]; then args+=(--url "$MCP_URL"); fi
+        if [[ -n "$MCP_FILE" ]]; then args+=(--file "$MCP_FILE"); fi
+        if [[ -n "$POLICY" ]]; then args+=(--policy "$POLICY"); fi
+        if [[ -n "$PUSH_URL" ]]; then args+=(--push-url "$PUSH_URL"); fi
+        bun "$GITHUB_ACTION_PATH/src/cli.ts" "${args[@]}"

@@ -1,0 +1,26 @@
+{
+  "name": "@borean-dev/mcp-contract-ci",
+  "version": "1.0.0",
+  "description": "Snapshot MCP servers and gate incompatible contract changes in CI.",
+  "license": "MIT",
+  "homepage": "https://mcpcontract.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/mcp-contract-ci.git"
+  },
+  "type": "module",
+  "bin": {
+    "mcp-contract": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/engine/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.5",
+    "typescript": "^5.8.2"
+  }
+}
