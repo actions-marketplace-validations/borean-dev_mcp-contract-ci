@@ -1,4 +1,8 @@
 name: MCP Contract CI
+author: Borea
+branding:
+  icon: shield
+  color: blue
 description: Compare an MCP server or JSON contract with a checked-in baseline
 inputs:
   baseline:
